@@ -1,0 +1,962 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geprek DJ - Pedasnya Bikin Beat Jantung Naik!</title>
+  <link rel="icon" href="image/logo 2.jpg">  
+  <meta name="description" content="Geprek DJ â€” Ayam geprek crispy dengan sambal level ekstrem. Urban street food untuk jiwa yang berani." />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red:    '#FF2E2E',
+              dark:   '#0F0F0F',
+              card:   '#1A1A1A',
+              border: '#2A2A2A',
+              muted:  '#888888',
+              orange: '#FF6B1A',
+              yellow: '#FFB800',
+            }
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-red':    '0 0 20px rgba(255,46,46,0.35), 0 0 40px rgba(255,46,46,0.15)',
+            'glow-red-sm': '0 0 10px rgba(255,46,46,0.25)',
+            'card':        '0 4px 24px rgba(0,0,0,0.5)',
+            'card-hover':  '0 8px 40px rgba(0,0,0,0.7)',
+          },
+          backgroundImage: {
+            'noise': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E\")",
+          }
+        }
+      }
+    }
+  </script>
+
+</head>
+
+<body class="bg-brand-dark">
+
+  <!-- PRELOADER -->
+  <div id="preloader" role="status" aria-label="Loading Geprek DJ">
+        <div class="preloader-logo">
+      <img
+        src="image/logo 2.jpg"
+        alt="Geprek DJ Logo"
+        class="preloader-brand-img"
+        draggable="false"
+      />
+    </div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar"></div>
+    </div>
+  </div>
+
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="navbar-glass">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+          <!-- Logo -->
+          <a href="#hero" class="flex items-center gap-2 cursor-pointer" aria-label="Geprek DJ Home">
+            <img src="image/logo 2.jpg" alt="Geprek DJ" class="w-9 h-9 rounded-lg object-cover flex-shrink-0" />
+            <span class="font-display text-xl tracking-widest text-white">GEPREK <span class="text-brand-red">DJ</span></span>
+          </a>
+
+          <!-- Desktop Nav -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#about"       class="nav-link cursor-pointer">Tentang</a>
+            <a href="#menu"        class="nav-link cursor-pointer">Menu</a>
+            <a href="#promo"       class="nav-link cursor-pointer">Promo</a>
+            <a href="#testimonial" class="nav-link cursor-pointer">Review</a>
+          </div>
+
+          <!-- CTA -->
+          <div class="hidden md:flex items-center gap-3">
+            <a href="#menu" class="btn-outline px-5 py-2 rounded-full text-sm cursor-pointer">Lihat Menu</a>
+            <a href="#cta"  class="btn-primary px-5 py-2 rounded-full text-sm cursor-pointer">Order Sekarang</a>
+          </div>
+
+          <!-- Hamburger -->
+          <button id="hamburger" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Toggle menu" aria-expanded="false">
+            <svg id="icon-open"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6" aria-hidden="true"><line x1="3" y1="6"  x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-6 h-6 hidden" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+        <div class="px-6 pb-5 pt-2 flex flex-col gap-4 border-t border-brand-border">
+          <a href="#about"       class="nav-link text-base cursor-pointer" onclick="closeMobileMenu()">Tentang</a>
+          <a href="#menu"        class="nav-link text-base cursor-pointer" onclick="closeMobileMenu()">Menu</a>
+          <a href="#promo"       class="nav-link text-base cursor-pointer" onclick="closeMobileMenu()">Promo</a>
+          <a href="#testimonial" class="nav-link text-base cursor-pointer" onclick="closeMobileMenu()">Review</a>
+          <a href="#cta" class="btn-primary px-5 py-3 rounded-full text-sm text-center cursor-pointer mt-2" onclick="closeMobileMenu()">Order Sekarang</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <section id="hero" class="relative min-h-screen flex items-end overflow-hidden noise-overlay">
+
+    <!-- Background image (high-quality food photo via Unsplash) -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=1600&q=85&auto=format&fit=crop"
+        alt="Ayam geprek crispy dengan sambal merah"
+        class="w-full h-full object-cover object-center parallax-img"
+        loading="eager"
+      />
+    </div>
+
+    <!-- Dark gradient overlay -->
+    <div class="hero-overlay absolute inset-0 z-10"></div>
+
+    <!-- Red vignette accent -->
+    <div class="absolute bottom-0 left-0 right-0 h-64 z-10"
+         style="background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,46,46,0.12) 0%, transparent 70%);">
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pb-24 pt-32">
+      <div class="max-w-3xl">
+
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-3 mb-6 hero-eyebrow">
+          <span class="red-line"></span>
+          <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Urban Street Food</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display text-[clamp(4rem,12vw,9rem)] leading-none tracking-wide text-white mb-4 hero-title">
+          GEPREK<br/><span class="text-brand-red">DJ</span>
+        </h1>
+
+        <!-- Tagline -->
+        <p class="text-[clamp(1.1rem,2.5vw,1.5rem)] font-light text-white/80 mb-10 max-w-xl leading-relaxed hero-tagline">
+          Pedasnya Bikin <span class="text-brand-yellow font-semibold">Beat Jantung Naik!</span><br/>
+          Ayam crispy, sambal gila, vibes yang beda.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 hero-ctas">
+          <a href="#cta" class="btn-primary px-8 py-4 rounded-full text-base cursor-pointer inline-flex items-center gap-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Order Sekarang
+          </a>
+          <a href="#menu" class="btn-outline px-8 py-4 rounded-full text-base cursor-pointer inline-flex items-center gap-2">
+            Explore Menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="flex flex-wrap gap-8 mt-16 hero-stats">
+          <div>
+            <p class="font-display text-4xl text-white tracking-wide">500+</p>
+            <p class="text-brand-muted text-sm mt-1">Pelanggan Setia</p>
+          </div>
+          <div class="w-px bg-brand-border self-stretch"></div>
+          <div>
+            <p class="font-display text-4xl text-white tracking-wide">12</p>
+            <p class="text-brand-muted text-sm mt-1">Level Kepedasan</p>
+          </div>
+          <div class="w-px bg-brand-border self-stretch"></div>
+          <div>
+            <p class="font-display text-4xl text-white tracking-wide">4.9</p>
+            <p class="text-brand-muted text-sm mt-1">Rating Rata-rata</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 right-8 z-20 hidden md:flex flex-col items-center gap-2 opacity-50">
+      <span class="text-white text-xs tracking-[0.15em] uppercase" style="writing-mode:vertical-rl">Scroll</span>
+      <div class="w-px h-12 bg-white/40 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full bg-brand-red" style="height:40%;animation:scrollLine 1.8s ease infinite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / BRAND STORY -->
+  <section id="about" class="py-24 lg:py-32 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Image side -->
+        <div class="relative reveal order-2 lg:order-1">
+          <div class="relative rounded-2xl overflow-hidden aspect-[4/5]">
+            <img
+              src="image/imageside.png"
+              alt="Proses memasak ayam geprek crispy"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <!-- Overlay gradient -->
+            <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(255,46,46,0.15) 0%,transparent 60%)"></div>
+          </div>
+
+          <!-- Floating stat card -->
+          <div class="absolute -bottom-6 -right-4 lg:-right-8 bg-brand-card border border-brand-border rounded-2xl p-5 shadow-card">
+            <p class="text-brand-muted text-xs uppercase tracking-widest mb-1">Kepuasan</p>
+            <p class="font-display text-4xl text-white tracking-wide">98%</p>
+            <p class="text-brand-muted text-xs mt-1">Pelanggan puas</p>
+          </div>
+
+          <!-- Red accent block -->
+          <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-red rounded-2xl -z-10 opacity-60"></div>
+        </div>
+
+        <!-- Text side -->
+        <div class="order-1 lg:order-2">
+          <div class="flex items-center gap-3 mb-6 hero-eyebrow">
+            <span class="red-line"></span>
+            <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Cerita Kami</span>
+          </div>
+
+          <h2 class="font-display text-[clamp(2.8rem,6vw,5rem)] leading-none text-white mb-6 reveal" style="transition-delay:0.1s">
+            BUKAN SEKADAR<br/><span class="text-brand-red">GEPREK BIASA</span>
+          </h2>
+
+          <p class="text-white/60 text-lg leading-relaxed mb-6 reveal" style="transition-delay:0.2s">
+            Geprek DJ lahir dari obsesi sederhana: bikin ayam geprek yang beneran <span class="text-white font-medium">crispy di luar, juicy di dalam</span>, dengan sambal yang nggak main-main.
+          </p>
+
+          <p class="text-white/60 text-lg leading-relaxed mb-10 reveal" style="transition-delay:0.3s">
+            Kami bawa vibes jalanan Semarang yang energik ke setiap gigitan. Dari level yang ramah sampai level yang bikin nangis semua ada di sini, untuk jiwa yang berani.
+          </p>
+
+          <!-- Feature pills -->
+          <div class="flex flex-wrap gap-3 reveal" style="transition-delay:0.4s">
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-full px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 6v6l4 2"/></svg>
+              <span class="text-white/80 text-sm font-medium">Fresh Setiap Hari</span>
+            </div>
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-full px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
+              <span class="text-white/80 text-sm font-medium">Banyak varian</span>
+            </div>
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-full px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="text-white/80 text-sm font-medium">Rating 4.9/5</span>
+            </div>
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-full px-4 py-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              <span class="text-white/80 text-sm font-medium">500+ Pelanggan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="py-24 lg:py-32 bg-[#111111]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <span class="red-line"></span>
+          <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Menu Kami</span>
+          <span class="red-line"></span>
+        </div>
+        <h2 class="font-display text-[clamp(2.5rem,6vw,5rem)] leading-none text-white">
+          PILIH LEVEL<br/><span class="text-brand-red">KEBERANIANMU</span>
+        </h2>
+
+              <div class="flex items-center gap-4 mt-20 mb-10 reveal">
+        <div class="flex-1 h-px bg-brand-border"></div>
+        <div class="flex items-center gap-3">
+          <span class="font-display text-2xl tracking-widest text-white whitespace-nowrap">MAKAN<span class="text-brand-red">AN</span></span>
+        </div>
+        <div class="flex-1 h-px bg-brand-border"></div>
+      </div>
+      <p class="text-white/40 text-sm text-center -mt-6 mb-10 reveal" style="transition-delay:0.1s">Dari yang santai sampai yang bikin nangis semua ada. Pilih sesuai nyali.</p>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer relative">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/geprek ori.webp" alt="Geprek Original" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <!-- Badge -->
+            <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full badge-pulse">Best Seller</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Original</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 13,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saos Sachet Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 2 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 1</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer relative">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/sambal bawang.webp" alt="Geprek Sambal Bawang" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">New</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Sambal Bawang</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 15,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Sambal Bawang Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 3 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 3</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer relative">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/sambal matah.webp" alt="Geprek Sambal Matah" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">New</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Sambal Matah</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 15,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Sambal Matah Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 3 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 3</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-red/30 rounded-2xl overflow-hidden cursor-pointer relative" style="box-shadow:0 0 0 1px rgba(255,46,46,0.15)">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/Blackpepper.webp" alt="Geprek Blackpepper class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.75) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full">Level 5</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Blackpepper</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 17,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saus Blackpepper (Lada Hitam) Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 5 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="text-brand-red text-xs ml-1 font-bold">MAX</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/korean.webp" alt="Geprek BBQ" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek BBQ</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 17,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saus BBQ Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 2 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 2</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/asam manis.webp" alt="Geprek Asam Manis" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-yellow text-black text-xs font-bold px-3 py-1 rounded-full">Favorit</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Asam Manis</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 17,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saus Asam Manis Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 3 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 3</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/korean.webp" alt="Geprek Teriyaki" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-yellow text-black text-xs font-bold px-3 py-1 rounded-full">Favorit</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Teriyaki</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 17,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saus Teriyaki Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 3 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 3</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/korean.webp" alt="Geprek Korean Spicy" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-yellow text-black text-xs font-bold px-3 py-1 rounded-full">Favorit</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Geprek Korean Spicy</h3>
+              <span class="text-brand-red font-bold text-lg">Rp. 17,000</span>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Nasi Ayam Geprek Saus Korean Spicy Timun Kerupuk</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas 3 dari 5">
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot active"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="spicy-dot inactive"></span>
+                <span class="text-white/40 text-xs ml-1">Level 3</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&q=80&auto=format&fit=crop" alt="Combo Hemat DJ" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 50%)"></div>
+            <div class="absolute top-3 left-3 bg-brand-card border border-brand-red text-brand-red text-xs font-bold px-3 py-1 rounded-full">Combo</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-white font-bold text-lg">Combo Hemat DJ</h3>
+              <div class="text-right">
+                <span class="text-brand-red font-bold text-lg">Rp 35K</span>
+                <p class="text-white/30 text-xs line-through">Rp 45K</p>
+              </div>
+            </div>
+            <p class="text-white/50 text-sm mb-4 leading-relaxed">Geprek + nasi + es teh manis + kerupuk. Kenyang maksimal, kantong aman. Hemat 10K!</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-label="Level pedas pilihan">
+                <span class="text-white/40 text-xs">Level pilihan</span>
+              </div>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ── DRINKS DIVIDER ─────────────────────── -->
+      <div class="flex items-center gap-4 mt-20 mb-10 reveal">
+        <div class="flex-1 h-px bg-brand-border"></div>
+        <div class="flex items-center gap-3">
+          <span class="font-display text-2xl tracking-widest text-white whitespace-nowrap">MINUM<span class="text-brand-red">AN</span></span>
+        </div>
+        <div class="flex-1 h-px bg-brand-border"></div>
+      </div>
+      <p class="text-white/40 text-sm text-center -mt-6 mb-10 reveal" style="transition-delay:0.1s">Pendingin sempurna setelah ngerasain pedasnya</p>
+
+      <!-- ── DRINKS GRID ─────────────────────────── -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 stagger-children">
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80&auto=format&fit=crop" alt="Es Teh Manis" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 55%)"></div>
+            <div class="card-overlay absolute inset-0"></div>
+            <div class="absolute top-3 left-3 bg-brand-card border border-brand-border text-white/70 text-xs font-semibold px-3 py-1 rounded-full">Klasik</div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-1.5">
+              <h3 class="text-white font-bold">Es Teh Manis</h3>
+              <span class="text-brand-red font-bold">Rp. 3,000</span>
+            </div>
+            <p class="text-white/45 text-xs leading-relaxed mb-4">Teh manis dingin yang seger. Pasangan wajib buat nemenin geprek level apapun.</p>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/es jeruk.jpg" alt="Es Jeruk" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 55%)"></div>
+            <div class="card-overlay absolute inset-0"></div>
+            <div class="absolute top-3 left-3 bg-brand-yellow text-black text-xs font-bold px-3 py-1 rounded-full">Favorit</div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-1.5">
+              <h3 class="text-white font-bold">Es Jeruk</h3>
+              <span class="text-brand-red font-bold">Rp. 5,000</span>
+            </div>
+            <p class="text-white/45 text-xs leading-relaxed mb-4">Jeruk segar, manis asam alami. Paling cocok buat netralin pedas level tinggi.</p>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-border rounded-2xl overflow-hidden cursor-pointer">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/es milo.jfif" alt="Es Susu" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 55%)"></div>
+            <div class="card-overlay absolute inset-0"></div>
+            <div class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full">New</div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-1.5">
+              <h3 class="text-white font-bold">Es Milo</h3>
+              <span class="text-brand-red font-bold">Rp. 8,000</span>
+            </div>
+            <p class="text-white/45 text-xs leading-relaxed mb-4">Susu coklat dingin yang bikin nagih. Manis lembut, kontras sempurna sama sambal.</p>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+          </div>
+        </article>
+
+        <article class="menu-card bg-brand-card border border-brand-red/25 rounded-2xl overflow-hidden cursor-pointer" style="box-shadow:0 0 0 1px rgba(255,46,46,0.1)">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="image/air putih.jpg" alt="Jus Mangga Pedas" class="card-img w-full h-full object-cover" loading="lazy"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(15,15,15,0.7) 0%,transparent 55%)"></div>
+            <div class="card-overlay absolute inset-0"></div>
+            <div class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full badge-pulse">Signature</div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-1.5">
+              <h3 class="text-white font-bold">Air Mineral</h3>
+              <span class="text-brand-red font-bold">Rp. 5,000</span>
+            </div>
+            <p class="text-white/45 text-xs leading-relaxed mb-4">Air mineral yang sanggup merdakan pedas dari ayam geprek.</p>
+              <a href="https://food.grab.com/id/en/restaurant/geprek-dj-padangsari-delivery/6-C4M3NNBGDB5WTJ?" class="btn-primary text-xs px-4 py-2 rounded-full cursor-pointer">+ Tambah</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- View all -->
+      <div class="text-center mt-12 reveal">
+        <a href="#cta" class="btn-outline px-8 py-4 rounded-full text-sm cursor-pointer inline-flex items-center gap-2">
+          Lihat Semua Menu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee ticker -->
+  <div class="bg-brand-red py-3 overflow-hidden" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="text-white font-display text-lg tracking-widest px-8">GEPREK DJ</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">CHALLENGE</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">SAMBAL GILA</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">CRISPY BANGET</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">URBAN STREET FOOD</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="text-white font-display text-lg tracking-widest px-8">GEPREK DJ</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">CHALLENGE</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">SAMBAL GILA</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">CRISPY BANGET</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+      <span class="text-white font-display text-lg tracking-widest px-8">URBAN STREET FOOD</span>
+      <span class="text-white/60 font-display text-lg tracking-widest px-4">✦</span>
+    </div>
+  </div>
+
+
+<!-- PROMO SECTION -->
+  <section id="promo" class="py-24 lg:py-32 bg-brand-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <div class="flex items-center gap-3 mb-4 reveal">
+        <span class="red-line"></span>
+        <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Promo Spesial</span>
+      </div>
+      <h2 class="font-display text-[clamp(2.5rem,6vw,5rem)] leading-none text-white mb-12 reveal" style="transition-delay:0.1s">
+        DEAL YANG<br/><span class="text-brand-red">NGGAK BOLEH DILEWAT</span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Promo 1 — Level 5 Challenge -->
+        <div class="promo-card relative rounded-2xl overflow-hidden cursor-pointer" style="background:linear-gradient(135deg,#1a0000 0%,#2d0000 100%);border:1px solid rgba(255,46,46,0.3)">
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-full opacity-20" style="background:radial-gradient(circle,#FF2E2E,transparent);transform:translate(30%,-30%)"></div>
+          <div class="p-8 relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-brand-red/20 border border-brand-red/30 flex items-center justify-center mb-6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
+            </div>
+            <span class="text-brand-red text-xs font-bold tracking-widest uppercase">Challenge</span>
+            <h3 class="font-display text-3xl text-white mt-2 mb-3 tracking-wide">ALL YOU<br/>CAN EAT</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-6">Habiskan 30 geprek dalam 10 menit — dapat Rp.150.000</p>
+            <a href="#cta" class="btn-primary px-6 py-3 rounded-full text-sm cursor-pointer inline-block">Ikut Challenge</a>
+          </div>
+        </div>
+
+        <!-- Promo 2 — Combo Hemat -->
+        <div class="promo-card relative rounded-2xl overflow-hidden cursor-pointer" style="background:linear-gradient(135deg,#0d1a00 0%,#1a2d00 100%);border:1px solid rgba(255,184,0,0.2)">
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-full opacity-15" style="background:radial-gradient(circle,#FFB800,transparent);transform:translate(30%,-30%)"></div>
+          <div class="p-8 relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 flex items-center justify-center mb-6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2" class="w-6 h-6" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            </div>
+            <span class="text-brand-yellow text-xs font-bold tracking-widest uppercase">Hemat</span>
+            <h3 class="font-display text-3xl text-white mt-2 mb-3 tracking-wide">COMBO<br/>HEMAT DJ</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-6">Geprek + nasi + minuman + kerupuk. Hemat Rp 10.000 setiap hari. Berlaku untuk semua level!</p>
+            <div class="flex items-center gap-3">
+              <span class="font-display text-2xl text-brand-yellow">Rp 35K</span>
+              <span class="text-white/30 text-sm line-through">Rp 45K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo 3 — Happy Hour -->
+        <div class="promo-card relative rounded-2xl overflow-hidden cursor-pointer" style="background:linear-gradient(135deg,#0d0d1a 0%,#1a1a2d 100%);border:1px solid rgba(107,114,255,0.2)">
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-full opacity-15" style="background:radial-gradient(circle,#6B72FF,transparent);transform:translate(30%,-30%)"></div>
+          <div class="p-8 relative z-10">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2" class="w-6 h-6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="text-indigo-400 text-xs font-bold tracking-widest uppercase">Happy Hour</span>
+            <h3 class="font-display text-3xl text-white mt-2 mb-3 tracking-wide">DISKON 60%<br/>JAM 1–3 SORE</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-6">Setiap hari Jumat, jam 13.00–15.00. Semua menu diskon 60%. Waktu terbatas!</p>
+            <a href="#cta" class="inline-flex items-center gap-2 text-indigo-400 text-sm font-semibold cursor-pointer hover:text-indigo-300 transition-colors">
+              Pelajari lebih lanjut
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- TESTIMONIAL SECTION -->
+  <section id="testimonial" class="py-24 lg:py-32 bg-[#111111]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <span class="red-line"></span>
+          <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Kata Mereka</span>
+          <span class="red-line"></span>
+        </div>
+        <h2 class="font-display text-[clamp(2.5rem,6vw,5rem)] leading-none text-white">
+          YANG UDAH<br/><span class="text-brand-red">NGERASAIN</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <article class="testi-card bg-brand-card border border-brand-border rounded-2xl p-6 cursor-default">
+          <div class="flex items-center gap-1 mb-4" aria-label="Rating 5 bintang">
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6">"Geprek DJ beneran beda level. Sambalnya fresh banget, ayamnya crispy tapi tetap juicy. Bikin keringetan — tapi nagih parah!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-red/20 border border-brand-red/30 flex items-center justify-center flex-shrink-0">
+              <span class="text-brand-red font-bold text-sm">RA</span>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Rizky Aditya</p>
+              <p class="text-brand-muted text-xs">Kendal</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card bg-brand-card border border-brand-border rounded-2xl p-6 cursor-default" style="border-color:rgba(255,46,46,0.2)">
+          <div class="flex items-center gap-1 mb-4" aria-label="Rating 5 bintang">
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6">"Udah coba rasanya kayak ada DJ yang lagi mixing di mulut — beat-nya keras banget. Paling recommended buat yang suka tantangan."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-orange/20 border border-brand-orange/30 flex items-center justify-center flex-shrink-0">
+              <span class="text-brand-orange font-bold text-sm">SP</span>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Sari Putri</p>
+              <p class="text-brand-muted text-xs">Ungaran</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card bg-brand-card border border-brand-border rounded-2xl p-6 cursor-default">
+          <div class="flex items-center gap-1 mb-4" aria-label="Rating 5 bintang">
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB800" class="w-4 h-4" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6">"Pedas-nya juara! pedas nyerang — kayak plot twist film. Wajib balik lagi!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-yellow/20 border border-brand-yellow/30 flex items-center justify-center flex-shrink-0">
+              <span class="text-brand-yellow font-bold text-sm">DH</span>
+            </div>
+            <div>
+              <p class="text-white font-semibold text-sm">Dimas Hendra</p>
+              <p class="text-brand-muted text-xs">Semarang</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+<!-- CTA SECTION -->
+  <section id="cta" class="py-24 lg:py-32 relative overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0 bg-brand-dark"></div>
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(255,46,46,0.12) 0%,transparent 70%)"></div>
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 opacity-5" style="background-image:linear-gradient(rgba(255,255,255,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.1) 1px,transparent 1px);background-size:48px 48px"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 text-center cta-section-reveal">
+      <div class="flex items-center justify-center gap-3 mb-6 reveal">
+        <span class="red-line"></span>
+        <span class="text-brand-red text-sm font-semibold tracking-[0.2em] uppercase">Order Sekarang</span>
+        <span class="red-line"></span>
+      </div>
+
+      <h2 class="font-display text-[clamp(3rem,8vw,7rem)] leading-none text-white mb-6 reveal" style="transition-delay:0.1s">
+        SIAP NGERASAIN<br/><span class="text-brand-red">PEDASNYA?</span>
+      </h2>
+
+      <p class="text-white/50 text-lg mb-12 max-w-lg mx-auto reveal" style="transition-delay:0.2s">
+        Jangan cuma lihat-lihat. Pesan sekarang dan buktiin sendiri kenapa Geprek DJ beda dari yang lain.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay:0.3s">
+        <a href="https://wa.me/6281234567890?text=Halo%20Geprek%20DJ%2C%20saya%20mau%20order!" target="_blank" rel="noopener noreferrer"
+           class="btn-primary btn-cta-pulse px-10 py-5 rounded-full text-base cursor-pointer inline-flex items-center justify-center gap-3">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.852L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.214-3.727.977.994-3.634-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          Order via WhatsApp
+        </a>
+        <a href="#menu" class="btn-outline px-10 py-5 rounded-full text-base cursor-pointer inline-flex items-center justify-center gap-2">
+          Lihat Menu Lengkap
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex flex-wrap items-center justify-center gap-8 mt-16 reveal" style="transition-delay:0.4s">
+        <div class="flex items-center gap-2 text-white/40">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="text-sm">Halal Certified</span>
+        </div>
+        <div class="w-px h-5 bg-brand-border"></div>
+        <div class="flex items-center gap-2 text-white/40">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" aria-hidden="true"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 6v6l4 2"/></svg>
+          <span class="text-sm">Siap dalam 15 menit</span>
+        </div>
+        <div class="w-px h-5 bg-brand-border"></div>
+        <div class="flex items-center gap-2 text-white/40">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span class="text-sm">500+ Pelanggan Puas</span>
+        </div>
+      </div>
+
+      <!-- Google Maps embed -->
+      <div class="mt-10 reveal" style="transition-delay:0.5s">
+        <div class="map-container">
+          <iframe
+            src="https://maps.google.com/maps?ll=-7.080127,110.420738&z=18&t=m&hl=en-US&gl=US&mapclient=embed&q=7%C2%B004%2748.5%22S%20110%C2%B025%2714.7%22E%20-7.080127%2C%20110.420738@-7.080126799999999,110.4207378&output=embed"
+            width="100%"
+            height="280"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lokasi Geprek DJ"
+          ></iframe>
+        </div>
+        <div class="map-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Geprek DJ — Jl. Grafika Raya No 7, Banyumanik, Kota Semarang</span>
+          <a href="https://maps.google.com/maps?ll=-7.080127,110.420738&z=18&t=m&hl=en-US&gl=US&mapclient=embed&q=7%C2%B004%2748.5%22S%20110%C2%B025%2714.7%22E%20-7.080127%2C%20110.420738@-7.080126799999999,110.4207378" target="_blank" rel="noopener noreferrer" class="map-directions-link">
+            Petunjuk Arah
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0A0A0A] border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <img src="image/logo 2.jpg" alt="Geprek DJ" class="w-9 h-9 rounded-lg object-cover flex-shrink-0" />
+            <span class="font-display text-xl tracking-widest text-white">GEPREK <span class="text-brand-red">DJ</span></span>
+          </div>
+          <p class="text-white/40 text-sm leading-relaxed max-w-xs mb-6">Urban street food dengan jiwa yang berani. Ayam geprek crispy, sambal gila, vibes yang beda dari yang lain.</p>
+          <!-- Social -->
+          <div class="flex items-center gap-3">
+            <a href="https://instagram.com/geprekdj" target="_blank" rel="noopener noreferrer" aria-label="Instagram Geprek DJ"
+               class="w-10 h-10 rounded-full bg-brand-card border border-brand-border flex items-center justify-center text-white/50 hover:text-white hover:border-brand-red transition-colors cursor-pointer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://tiktok.com/@geprekdj" target="_blank" rel="noopener noreferrer" aria-label="TikTok Geprek DJ"
+               class="w-10 h-10 rounded-full bg-brand-card border border-brand-border flex items-center justify-center text-white/50 hover:text-white hover:border-brand-red transition-colors cursor-pointer">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+            </a>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Geprek DJ"
+               class="w-10 h-10 rounded-full bg-brand-card border border-brand-border flex items-center justify-center text-white/50 hover:text-white hover:border-brand-red transition-colors cursor-pointer">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.852L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.371l-.36-.214-3.727.977.994-3.634-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu links -->
+        <div>
+          <h3 class="text-white font-semibold text-sm tracking-widest uppercase mb-5">Top Menu</h3>
+          <ul class="space-y-3">
+            <li><a href="#menu" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">Geprek Sambal Bawang</a></li>
+            <li><a href="#menu" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">Geprek Original</a></li>
+            <li><a href="#menu" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">Geprek Teriyaki</a></li>
+            <li><a href="#menu" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">Geprek BBQ</a></li>
+            <li><a href="#menu" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">Combo Hemat DJ</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-white font-semibold text-sm tracking-widest uppercase mb-5">Kontak</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="text-white/40 text-sm leading-relaxed">Jl. Grafika Raya No 7, Banyumanik,<br/>Kota Semarang</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.51-1.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <a href="tel:+6281234567890" class="text-white/40 text-sm hover:text-white transition-colors cursor-pointer">+62 812-3456-7890</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FF2E2E" stroke-width="2" class="w-4 h-4 flex-shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="text-white/40 text-sm">Buka 10.00 – 22.00 WIB</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-brand-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-xs">© 2026 Geprek DJ. All rights reserved.</p>
+        <p class="text-white/25 text-xs">Made with passion in Semarang</p>
+      </div>
+    </div>
+  </footer>
+   <script src="script.js"></script>
+
+
+</body>
+</html>
+
+
+
+
+
+
